@@ -17,7 +17,7 @@ type Release = {
 const PLATFORMS = {
   macos: /^odela-.*-mac-arm64\.dmg$/i,
   windows: /^odela-.*-win-x64\.exe$/i,
-  linux: /^odela-.*-linux-x64\.AppImage$/i
+  linux: /^odela-.*-linux-x86_64\.AppImage$/i
 } as const;
 
 function humanSize(bytes: number): string {
