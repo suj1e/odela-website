@@ -668,6 +668,19 @@ footer {
   padding: 14px 2px;
   border-bottom: 1px solid var(--line-soft);
 }
+.release-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.release-list a:hover .plat,
+.release-list a:focus-visible .plat { color: var(--seaLight); }
+.release-list a:focus-visible { outline: 1px solid var(--seaLight); outline-offset: 6px; }
+.release-list a[data-ready='false'] { cursor: default; }
 .release-list .plat {
   font: 11px/1 var(--font-mono);
   letter-spacing: .16em;
@@ -681,6 +694,16 @@ footer {
   color: var(--faint);
 }
 .simple .actions { margin-top: clamp(26px, 4vh, 36px); }
+.release-meta {
+  margin: 18px 2px 0;
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.release-download .note {
+  margin-top: 26px;
+}
 .simple .note {
   margin-top: 34px;
   padding-left: 14px;
