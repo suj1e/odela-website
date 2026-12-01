@@ -1,0 +1,79 @@
+---
+interface Props {
+  lang: 'zh' | 'en';
+  releasesUrl: string;
+}
+const { lang, releasesUrl } = Astro.props;
+const zh = lang === 'zh';
+const text = zh
+  ? {
+      checking: '检查中…',
+      unavailable: '等待发布',
+      mac: 'ARM64 · DMG',
+      win: 'x64 · EXE',
+      linux: 'x64 · AppImage',
+      releases: '打开 GitHub Releases',
+      checksum: 'SHA256 校验值',
+      warning: '未签名版本：macOS 可能需要在“隐私与安全性”中允许打开；Windows 可能出现 SmartScreen 提示。',
+      meta: '正在读取最新版本…'
+    }
+  : {
+      checking: 'Checking…',
+      unavailable: 'Not released',
+      mac: 'ARM64 · DMG',
+      win: 'x64 · EXE',
+      linux: 'x64 · AppImage',
+      releases: 'Open GitHub Releases',
+      checksum: 'SHA256 checksums',
+      warning: 'Unsigned builds: macOS may require allowing the app in Privacy & Security; Windows may show SmartScreen.',
+      meta: 'Reading the latest release…'
+    };
+---
+
+<div
+  class="release-download"
+  data-release-download
+  data-lang={lang}
+  data-checking={text.checking}
+  data-unavailable={text.unavailable}
+  data-failed={zh ? '无法读取最新版本，请打开 GitHub Releases。' : 'Could not read the latest release. Open GitHub Releases instead.'}
+>
+  <ul class="release-list">
+    <li>
+      <a data-release-platform="macos" href={releasesUrl} rel="noreferrer">
+        <span class="plat">macOS</span>
+        <span class="state" data-release-state="macos" data-format={text.mac}>{text.checking}</span>
+      </a>
+    </li>
+    <li>
+      <a data-release-platform="windows" href={releasesUrl} rel="noreferrer">
+        <span class="plat">Windows</span>
+        <span class="state" data-release-state="windows" data-format={text.win}>{text.checking}</span>
+      </a>
+    </li>
+    <li>
+      <a data-release-platform="linux" href={releasesUrl} rel="noreferrer">
+        <span class="plat">Linux</span>
+        <span class="state" data-release-state="linux" data-format={text.linux}>{text.checking}</span>
+      </a>
+    </li>
+  </ul>
+
+  <p class="release-meta" data-release-meta>{text.meta}</p>
+
+  <div class="actions">
+    <a class="button primary" data-release-page href={releasesUrl} rel="noreferrer">
+      {text.releases}
+      <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h10.5M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </a>
+    <a class="button" data-release-checksum href={releasesUrl} rel="noreferrer" hidden>{text.checksum}</a>
+  </div>
+
+  <p class="note">{text.warning}</p>
+</div>
+
+<script>
+  import { initReleaseDownloads } from '../scripts/release-downloads';
+
+  initReleaseDownloads();
+</script>
