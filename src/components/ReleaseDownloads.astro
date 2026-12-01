@@ -12,8 +12,9 @@ const text = zh
       mac: 'ARM64 · DMG',
       win: 'x64 · EXE',
       linux: 'x64 · AppImage',
-      releases: '打开 GitHub Releases',
+      releases: '全部版本',
       checksum: 'SHA256 校验值',
+      download: '下载',
       warning: '未签名版本：macOS 可能需要在“隐私与安全性”中允许打开；Windows 可能出现 SmartScreen 提示。',
       meta: '正在读取最新版本…'
     }
@@ -23,8 +24,9 @@ const text = zh
       mac: 'ARM64 · DMG',
       win: 'x64 · EXE',
       linux: 'x64 · AppImage',
-      releases: 'Open GitHub Releases',
+      releases: 'All releases',
       checksum: 'SHA256 checksums',
+      download: 'Download',
       warning: 'Unsigned builds: macOS may require allowing the app in Privacy & Security; Windows may show SmartScreen.',
       meta: 'Reading the latest release…'
     };
@@ -40,29 +42,34 @@ const text = zh
 >
   <ul class="release-list">
     <li>
-      <a data-release-platform="macos" href={releasesUrl} rel="noreferrer">
+      <a data-release-platform="macos" data-ready="false" aria-disabled="true" href={releasesUrl} rel="noreferrer">
         <span class="plat">macOS</span>
         <span class="state" data-release-state="macos" data-format={text.mac}>{text.checking}</span>
+        <span class="cta">{text.download} <span aria-hidden="true">↓</span></span>
       </a>
     </li>
     <li>
-      <a data-release-platform="windows" href={releasesUrl} rel="noreferrer">
+      <a data-release-platform="windows" data-ready="false" aria-disabled="true" href={releasesUrl} rel="noreferrer">
         <span class="plat">Windows</span>
         <span class="state" data-release-state="windows" data-format={text.win}>{text.checking}</span>
+        <span class="cta">{text.download} <span aria-hidden="true">↓</span></span>
       </a>
     </li>
     <li>
-      <a data-release-platform="linux" href={releasesUrl} rel="noreferrer">
+      <a data-release-platform="linux" data-ready="false" aria-disabled="true" href={releasesUrl} rel="noreferrer">
         <span class="plat">Linux</span>
         <span class="state" data-release-state="linux" data-format={text.linux}>{text.checking}</span>
+        <span class="cta">{text.download} <span aria-hidden="true">↓</span></span>
       </a>
     </li>
   </ul>
 
+  <iframe class="download-sink" name="odela-download" title={text.download} tabindex="-1" aria-hidden="true"></iframe>
+
   <p class="release-meta" data-release-meta>{text.meta}</p>
 
   <div class="actions">
-    <a class="button primary" data-release-page href={releasesUrl} rel="noreferrer">
+    <a class="button" data-release-page href={releasesUrl} rel="noreferrer">
       {text.releases}
       <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h10.5M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </a>

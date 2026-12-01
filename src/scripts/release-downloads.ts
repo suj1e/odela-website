@@ -1,6 +1,7 @@
 // Resolve the latest public release once and point the static download links at
 // its assets. If GitHub is unavailable, every link still goes to the release page.
 const RELEASE_API = 'https://api.github.com/repos/suj1e/odela-releases/releases/latest';
+const DOWNLOAD_TARGET = 'odela-download';
 
 type Asset = {
   name: string;
@@ -35,11 +36,18 @@ function setState(root: HTMLElement, platform: keyof typeof PLATFORMS, asset: As
   if (!link) return;
   if (!asset) {
     link.dataset.ready = 'false';
+    link.setAttribute('aria-disabled', 'true');
+    link.removeAttribute('target');
+    link.removeAttribute('download');
     if (state) state.textContent = root.dataset.unavailable ?? '';
     return;
   }
   link.href = asset.browser_download_url;
+  // Download into a hidden iframe so the browser never navigates away from odela.beer.
+  link.target = DOWNLOAD_TARGET;
+  link.download = asset.name;
   link.dataset.ready = 'true';
+  link.setAttribute('aria-disabled', 'false');
   if (state) {
     const size = humanSize(asset.size);
     const format = state.dataset.format ?? '';
@@ -83,6 +91,9 @@ async function loadRelease(root: HTMLElement): Promise<void> {
     if (meta) meta.textContent = root.dataset.failed ?? '';
     root.querySelectorAll<HTMLAnchorElement>('[data-release-platform]').forEach((link) => {
       link.dataset.ready = 'false';
+      link.setAttribute('aria-disabled', 'true');
+      link.removeAttribute('target');
+      link.removeAttribute('download');
     });
   } finally {
     window.clearTimeout(timer);
@@ -91,6 +102,11 @@ async function loadRelease(root: HTMLElement): Promise<void> {
 
 export function initReleaseDownloads(): void {
   for (const root of document.querySelectorAll<HTMLElement>('[data-release-download]')) {
+    root.querySelectorAll<HTMLAnchorElement>('[data-release-platform]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (link.dataset.ready !== 'true') event.preventDefault();
+      });
+    });
     void loadRelease(root);
   }
 }
